@@ -6,6 +6,6 @@ The available modules include:
 - `echo.py`: Echocardiogram (Echo) from MIMIC IV dataset.
 - `molecule.py`: SMILES string extraction and conversion to molecular graph representation.
 - `protein.py`: Protein sequence and conversion to its integer encoding.
-- `supervised_labels.py`: Supervision labels for classification/regression extraction.
+- `supervised_labels.py`: Supervision labels extraction for classification/regression tasks.
 - `tabular.py`: Single/multiple tabular data loading and merging.
 - `text.py`: Text data extraction from a tabular data.
