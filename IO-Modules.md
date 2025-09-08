@@ -7,5 +7,5 @@ The available modules include:
 - `molecule.py`: SMILES string extraction and convert to molecular graph representation.
 - `protein.py`: Protein sequence and convert it to its integer encoding.
 - `supervised_labels.py`: Supervision labels for classification/regression extraction.
-= `tabular.py`: Single/multiple tabular data loading and merging.
+- `tabular.py`: Single/multiple tabular data loading and merging.
 - `text.py`: Text data extraction from a tabular data.
