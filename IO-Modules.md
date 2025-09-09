@@ -26,7 +26,7 @@ A loader function is available to open ECG signals and associated metadata field
 
 
 
-## Echocardiogram (Echo) — `echo.py`
+## Echocardiogram (ECHO) — `echo.py`
 
 This module is designed for cine echocardiography data from MIMIC-IV-ECHO.  
 It maps entries from `echo-record-list.csv` to the corresponding DICOM files on disk and ensures only available files are returned.  
