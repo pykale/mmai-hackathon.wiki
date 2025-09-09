@@ -17,13 +17,13 @@ We provide a **two-step pipeline** for preparing and loading multi-omics data in
 ```python
 from prep.omics import run_preprocessing_pipeline
 
-label_path = "/home/wenrui/Projects/embc/BRCA/raw/label"
-save_path  = "/home/wenrui/Projects/embc/BRCA/processed"
+label_path = "BRCA/raw/label"
+save_path  = "BRCA/processed"
 
 data_paths = [
-    ("/home/wenrui/Projects/embc/BRCA/raw/mRNA",        "mRNA"),
-    ("/home/wenrui/Projects/embc/BRCA/raw/methylation", "Methylation"),
-    ("/home/wenrui/Projects/embc/BRCA/raw/miRNA",       "miRNA"),
+    ("BRCA/raw/mRNA",        "mRNA"),
+    ("BRCA/raw/methylation", "Methylation"),
+    ("BRCA/raw/miRNA",       "miRNA"),
 ]
 
 run_preprocessing_pipeline(
@@ -51,15 +51,15 @@ This will produce in `save_path`:
 from load_data.omics import load_multiomics
 
 feature_csvs = [
-    "/home/wenrui/Projects/embc/BRCA/processed/mRNA_feat.csv",
-    "/home/wenrui/Projects/embc/BRCA/processed/Methylation_feat.csv",
-    "/home/wenrui/Projects/embc/BRCA/processed/miRNA_feat.csv",
+    "BRCA/processed/mRNA_feat.csv",
+    "BRCA/processed/Methylation_feat.csv",
+    "BRCA/processed/miRNA_feat.csv",
 ]
-labels_csv = "/home/wenrui/Projects/embc/BRCA/processed/label.csv"
+labels_csv = "BRCA/processed/label.csv"
 feature_names = [
-    "/home/wenrui/Projects/embc/BRCA/processed/mRNA_names.csv",
-    "/home/wenrui/Projects/embc/BRCA/processed/Methylation_names.csv",
-    "/home/wenrui/Projects/embc/BRCA/processed/miRNA_names.csv",
+    "BRCA/processed/mRNA_names.csv",
+    "BRCA/processed/Methylation_names.csv",
+    "BRCA/processed/miRNA_names.csv",
 ]
 
 train_data = load_multiomics(
