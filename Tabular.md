@@ -6,7 +6,7 @@ This demo shows how to use the tabular utilities to read CSV files, merge DataFr
 
 ```python
 import pandas as pd
-from mmai25_hackathon.io.tabular import read_tabular
+from mmai25_hackathon.load_data.tabular import read_tabular
 
 df = read_tabular("data.csv")
 print(df.head())
@@ -21,7 +21,7 @@ print(df.head())
 ## 2. Merge Multiple DataFrames by Join Keys
 
 ```python
-from mmai25_hackathon.io.tabular import merge_multiple_dataframes
+from mmai25_hackathon.load_data.tabular import merge_multiple_dataframes
 
 df1 = pd.DataFrame({"id": [1, 2], "a": [10, 20]})
 df2 = pd.DataFrame({"id": [1, 2], "b": [0.1, 0.2]})
@@ -54,7 +54,7 @@ Component keys: ('site',)
 ## 3. Convert Tabular DataFrame to Graph
 
 ```python
-from mmai25_hackathon.io.tabular import tabular_to_graph
+from mmai25_hackathon.load_data.tabular import tabular_to_graph
 import numpy as np
 
 # Example DataFrame

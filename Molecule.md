@@ -6,7 +6,7 @@ This demo shows how to use the molecule utilities to read SMILES strings from a 
 
 ```python
 import pandas as pd
-from mmai25_hackathon.io.molecule import fetch_smiles_from_dataframe, smiles_to_graph
+from mmai25_hackathon.load_data.molecule import fetch_smiles_from_dataframe, smiles_to_graph
 
 data = {
     "id": [1, 2, 3],

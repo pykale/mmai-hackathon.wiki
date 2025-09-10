@@ -6,7 +6,7 @@ This demo shows how to use the protein utilities to read protein sequences from 
 
 ```python
 import pandas as pd
-from mmai25_hackathon.io.protein import fetch_protein_sequences_from_dataframe, protein_sequence_to_integer_encoding
+from mmai25_hackathon.load_data.protein import fetch_protein_sequences_from_dataframe, protein_sequence_to_integer_encoding
 
 data = {
     "id": [1, 2, 3],

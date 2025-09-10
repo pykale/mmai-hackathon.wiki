@@ -6,7 +6,7 @@ This demo shows how to use the supervised labels utilities to fetch labels from 
 
 ```python
 import pandas as pd
-from mmai25_hackathon.io.supervised_labels import fetch_supervised_labels_from_dataframe, one_hot_encode_labels
+from mmai25_hackathon.load_data.supervised_labels import fetch_supervised_labels_from_dataframe, one_hot_encode_labels
 
 data = {
     "id": [1, 2, 3, 4],
