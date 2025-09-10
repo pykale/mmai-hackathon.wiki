@@ -10,7 +10,12 @@ We provide a **two-step pipeline** for preparing and loading multi-omics data in
 
 ---
 
-## 🚀 Workflow
+
+
+## Workflow
+
+### 0. Downloading
+The omics data is stored in the [dropbox](https://www.dropbox.com/scl/fo/lwdcftfgvan4km2t9169o/AEl_C339dvcL-7Shy-SztQE?rlkey=uy7b3eg79kzs4vrx8zqu6yl2c&st=q9hvhhh5&dl=0). Note that we have prepared small subsets of the [TCGA-BRCA](https://xenabrowser.net/datapages/) dataset due to the long preprocessing for raw data (>30mins). We use only 100 patients and, for each omics, we only sample a small part of all features.
 
 ### 1. Preprocess raw TCGA-BRCA files
 
@@ -101,19 +106,11 @@ val_data = load_multiomics(
 
 ---
 
-## 📊 Graph construction details
+## Graph construction details
 
 - **Similarity**: cosine similarity between samples.
 - **Thresholding**: global cutoff so each node has ~k neighbors.
 - **Adjacency**: symmetrized (max), with self-loops, row-normalized.
 - **Result**: one patient-similarity graph per modality.
 
----
 
-## ⚠️ Notes & gotchas
-
-- Raw label files are downloaded from [TCGA website](https://xenabrowser.net/datapages/) expected as **TSVs** (tab-separated). Preprocessing writes CSVs (comma-separated).
-- Preprocessing saves `label.csv` **without sample IDs** (to match the loader).
-  Modify `save_processed` if you want IDs preserved.
-- `_sample_weight` currently uses **class frequency** weights.
-  Switch to inverse-frequency if you need proper balancing.
