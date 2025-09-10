@@ -16,7 +16,7 @@
 [io-modules]: https://github.com/pykale/mmai-hackathon/wiki/IO-Modules
 
 <!-- Hyperlinks to modality examples -->
-[cxr]: https://github.com/pykale/mmai-hackathon/wiki/Chest-X-Ray
+[cxr]: https://github.com/pykale/mmai-hackathon/wiki/Chest-X%E2%80%90Ray
 [echo]: https://github.com/pykale/mmai-hackathon/wiki/Echocardiogram
 [ecg]: https://github.com/pykale/mmai-hackathon/wiki/Echocardiogram
 [smiles]: https://github.com/pykale/mmai-hackathon/wiki/Molecule
