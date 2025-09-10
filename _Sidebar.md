@@ -13,7 +13,7 @@
 
 <!-- Hyperlink to wiki home and modality introduction -->
 [home]: https://github.com/pykale/mmai-hackathon/wiki/Home
-[io-modules]: https://github.com/pykale/mmai-hackathon/IO-Modules
+[io-modules]: https://github.com/pykale/mmai-hackathon/wiki/IO-Modules
 
 <!-- Hyperlinks to modality examples -->
 [cxr]: https://github.com/pykale/mmai-hackathon/Chest-X-Ray
