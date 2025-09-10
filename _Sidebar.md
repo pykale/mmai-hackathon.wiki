@@ -18,7 +18,7 @@
 <!-- Hyperlinks to modality examples -->
 [cxr]: https://github.com/pykale/mmai-hackathon/wiki/Chest-X%E2%80%90Ray
 [echo]: https://github.com/pykale/mmai-hackathon/wiki/Echocardiogram
-[ecg]: https://github.com/pykale/mmai-hackathon/wiki/Echocardiogram
+[ecg]: https://github.com/pykale/mmai-hackathon/wiki/Electrocardiogram
 [smiles]: https://github.com/pykale/mmai-hackathon/wiki/Molecule
 [protein-seq]: https://github.com/pykale/mmai-hackathon/wiki/Protein-Sequence
 [supervised-labels]: https://github.com/pykale/mmai-hackathon/wiki/Supervised-Labels
