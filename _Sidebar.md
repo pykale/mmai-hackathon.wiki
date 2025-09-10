@@ -16,11 +16,11 @@
 [io-modules]: https://github.com/pykale/mmai-hackathon/wiki/IO-Modules
 
 <!-- Hyperlinks to modality examples -->
-[cxr]: https://github.com/pykale/mmai-hackathon/Chest-X-Ray
-[echo]: https://github.com/pykale/mmai-hackathon/Echocardiogram
-[ecg]: https://github.com/pykale/mmai-hackathon/Echocardiogram
-[smiles]: https://github.com/pykale/mmai-hackathon/Molecule
-[protein-seq]: https://github.com/pykale/mmai-hackathon/Protein-Sequence
-[supervised-labels]: https://github.com/pykale/mmai-hackathon/Supervised-Labels
-[tabular]: https://github.com/pykale/mmai-hackathon/Tabular
-[text]: https://github.com/pykale/mmai-hackathon/Text
+[cxr]: https://github.com/pykale/mmai-hackathon/wiki/Chest-X-Ray
+[echo]: https://github.com/pykale/mmai-hackathon/wiki/Echocardiogram
+[ecg]: https://github.com/pykale/mmai-hackathon/wiki/Echocardiogram
+[smiles]: https://github.com/pykale/mmai-hackathon/wiki/Molecule
+[protein-seq]: https://github.com/pykale/mmai-hackathon/wiki/Protein-Sequence
+[supervised-labels]: https://github.com/pykale/mmai-hackathon/wiki/Supervised-Labels
+[tabular]: https://github.com/pykale/mmai-hackathon/wiki/Tabular
+[text]: https://github.com/pykale/mmai-hackathon/wiki/Text
