@@ -7,7 +7,7 @@ Welcome! This wiki is the central hub for the **Mini-Hackathon on Multimodal AI*
 ## At a glance
 
 - **Theme:** *Building Modular Python Components for Multimodal Data Infrastructure*
-- **When & Where:** **15 September 2025** · **Torrington Place (1–19), London, UK**
+- **When & Where:** 13:00--17:00, **15 September 2025** · **Torrington Place (1–19), London, UK**
 - **Who can join:** Open to **MultimodalAI’25 workshop attendees** (workshop registration is closed)
 - **Bring:** A Wi-Fi-enabled laptop and a **GitHub** account
 
