@@ -1,122 +1,122 @@
-# EHR Data I/O Module (`ehr.py`)
+# Electronic Health Record Data I/O Module (`ehr.py`)
 
-This module provides functionality to load and manage tabular data from the **MIMIC-IV v3.1** EHR dataset, including both hospital-wide (`hosp`) and ICU-specific (`icu`) modules. It also supports filtering, merging, and per-table custom options. For this hackathon, we have used a subset of the dataset while preserving the original folder structure and file organisation.
+Module location: `mmai25_hackathon/load_data/ehr.py`
 
-## Data Description
+This module provides functions to load and merge tables from the MIMIC‑IV v3.1 EHR dataset, across the hospital‑wide
+(`hosp`) and ICU‑specific (`icu`) modules. It supports optional column selection, row filtering, and merging on shared keys.
 
-MIMIC-IV v3.1 is split into two main components:
+## Dataset Layout & Files
 
-### hosp module
-
-- Data sourced from the hospital-wide EHR system.
-- Includes patient demographics, hospital admissions, lab results, microbiology, prescriptions, provider orders, billing, and medication records.
-
-### icu module
-
-- Data sourced from the MetaVision ICU clinical information system.
-- Includes detailed patient monitoring data such as charted vitals, procedures, IV inputs/outputs, caregiver IDs, and ICU stays.
-
-Each patient is assigned a `subject_id`. `study_id` from `admissions.csv` can be used to link with other datasets within MIMIC.
-
-
-
-## 📁 Directory Structure
+Expected dataset root (may contain `hosp/`, `icu/`, or both), for example:
 
 ```
 mimic-iv-3.1/
 ├── hosp/
 │   ├── admissions.csv
-│   ├── diagnoses_icd.csv
-│   ├── drgcodes.csv
-│   ├── emar.csv
-│   ├── emar_detail.csv
-│   ├── hcpcsevents.csv
-│   ├── labevents.csv
-│   ├── microbiologyevents.csv
-│   ├── omr.csv
 │   ├── patients.csv
-│   ├── pharmacy.csv
-│   ├── poe.csv
-│   ├── poe_detail.csv
-│   ├── prescriptions.csv
-│   ├── procedures_icd.csv
-│   ├── provider.csv
-│   ├── services.csv
-│   ├── transfers.csv
-│   ├── d_hcpcs.csv
-│   ├── d_icd_diagnoses.csv
-│   ├── d_icd_procedures.csv
-│   └── d_labitems.csv
+│   ├── labevents.csv
+│   └── ...
 └── icu/
-    ├── caregiver.csv
-    ├── chartevents.csv
-    ├── d_items.csv
-    ├── datetimeevents.csv
     ├── icustays.csv
-    ├── ingredientevents.csv
-    ├── inputevents.csv
-    ├── outputevents.csv
-    └── procedureevents.csv
+    ├── chartevents.csv
+    └── ...
 ```
+
+Common keys include `subject_id`, `hadm_id` (hospital admission), and `stay_id` (ICU stay). You can link tables across
+modules using these keys.
 
 ## Functional Overview
 
-This module supports:
-- Loading tables from `hosp`, `icu`, or both domains.
-- Filtering rows and selecting specific columns.
-- Per-table configuration of `dtypes` and `filters`.
-- Merging multiple tables using shared keys like `subject_id`, `hadm_id`, or `stay_id`.
+- Discover and load available CSV tables within `hosp/` and/or `icu/`.
+- Select columns per table (`subset_cols`) and apply row filters (`filter_rows`).
+- Optionally merge loaded tables on overlapping keys (`index_cols`) with a chosen join type.
+- Return either a merged DataFrame or a dict of DataFrames when `merge=False`.
 
+## Functions
+
+### `load_mimic_iv_ehr(ehr_path, module='hosp'|'icu'|'both', tables=None, index_cols=None, subset_cols=None, filter_rows=None, merge=True, join='inner', raise_errors=True)`
+- Args:
+  - `ehr_path` (str | Path): Dataset root that contains `hosp/` and/or `icu/` subfolders.
+  - `module` (str): Which module(s) to load: `'hosp'`, `'icu'`, or `'both'`.
+  - `tables` (list[str] | None): Tables to load; `None` loads all available in selected modules.
+  - `index_cols` (list[str] | None): Key columns for merging (e.g., `['subject_id', 'hadm_id']`).
+  - `subset_cols` (dict[str, list[str]] | None): Columns to keep per table.
+  - `filter_rows` (dict | None): Row filters applied during loading.
+  - `merge` (bool): If `True`, merge tables; otherwise return a dict of DataFrames.
+  - `join` (str): Merge strategy (e.g., `'inner'`, `'outer'`).
+  - `raise_errors` (bool): Whether to raise on missing modules/tables; if `False`, missing parts are skipped.
+- Behavior:
+  - Validates `ehr_path`, checks requested module folders, discovers requested tables, and loads via `read_tabular`.
+  - When `merge=True`, merges on `index_cols` using `join`; raises if disjoint keys create multiple components.
+- Returns: Merged `pd.DataFrame` or `dict[str, pd.DataFrame]` if `merge=False`.
+- Errors: Raises `FileNotFoundError` when `ehr_path` or requested module subfolders are missing. Raises `ValueError`
+  for no available tables, missing requested tables, or disjoint merges.
 
 ## Quick Example
 
-### Step 1: Set your base path
+Expected data root: the MIMIC‑IV EHR directory containing `mimic-iv-3.1/` with `hosp/` and/or `icu/`, for example:
+`MMAI25Hackathon/mimic-iv/mimic-iv-3.1`.
 
-Edit in `ehr.py`:
+### Step 1: Set the data path
+
+Point `DATA_PATH` to the dataset ROOT folder `mimic-iv-3.1/` that contains `hosp/` and/or `icu/` with CSV tables.
+`DATA_PATH` can be any absolute or relative path to your local copy of the dataset. The path below is an example from
+this repo — replace it with your own. Do not point to the `hosp/` or `icu/` subfolder directly; use `mimic-iv-3.1/`.
+
+Note: In these examples, `MMAI25Hackathon` is the top‑level directory you downloaded from the hackathon Dropbox link
+(after unzipping). If your dataset lives elsewhere, adjust the path accordingly.
 
 ```python
-DATA_PATH = r"your_data_path_here"
+# Example only — replace with your path
+DATA_PATH = "MMAI25Hackathon/mimic-iv/mimic-iv-3.1"
+
+# The loader validates paths and will raise helpful errors if required folders/files are missing.
 ```
 
-Example:
+### Step 2: Load tables (and merge)
 
 ```python
-DATA_PATH = r"D:\Datasets\MIMIC-IV-3.1"
-```
+from mmai25_hackathon.load_data.ehr import load_mimic_iv_ehr
 
-
-
-### Step 2: Load tables
-
-```python
-from ehr import get_tabular_mimic, merge_tables
-
-data = get_tabular_mimic(
-    DATA_PATH,
-    domain="both",
-    tables=("icustays", "admissions"),
-    keep_cols={
-        "icustays": ("subject_id", "hadm_id", "stay_id"),
-        "admissions": ("subject_id", "hadm_id"),
+df = load_mimic_iv_ehr(
+    ehr_path=DATA_PATH,
+    module="both",  # or "hosp" / "icu"
+    tables=["icustays", "admissions"],
+    index_cols=["subject_id", "hadm_id"],
+    subset_cols={
+        "icustays": ["first_careunit"],
+        "admissions": ["admittime"],
     },
+    merge=True,
+    join="inner",
 )
+print(df.head())
 ```
 
-
-
-### Step 3: Merge tables
+### Step 3: Load without merging (optional)
 
 ```python
-merged = merge_tables(data, how="inner", on=("subject_id", "hadm_id"))
-print(merged.head())
+dfs = load_mimic_iv_ehr(
+    ehr_path=DATA_PATH,
+    module="hosp",
+    tables=["admissions", "patients"],
+    merge=False,
+)
+print(list(dfs.keys()))  # ["admissions", "patients"]
+print(dfs["admissions"].head(3))
 ```
 
+## CLI Usage
 
+You can run the module directly to preview a merged example:
 
-## Module Location
-
-This module is located at:
-
+```bash
+python -m mmai25_hackathon.load_data.ehr --data-path \
+  MMAI25Hackathon/mimic-iv/mimic-iv-3.1
 ```
-mmai25_hackathon/load_data/ehr.py
-```
+
+## Notes
+- Always pass the dataset root `mimic-iv-3.1/`, not the subfolders themselves.
+- Prefer `subset_cols` to reduce memory footprint when loading large tables.
+- Use `filter_rows` to limit rows at load time (e.g., by `subject_id`).
+- If merging yields a disjoint result (ValueError), reconsider `index_cols` or set `merge=False`.

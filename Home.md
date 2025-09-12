@@ -62,55 +62,51 @@ Aim for small, composable modules with clear interfaces and tests so teams can m
 
 ### Requirements
 
-- Python **3.9–3.12**
+- Python **3.10–3.12**
 - Git
 
-### Install (venv + pip)
+### Install (conda recommended)
 
 ```bash
 # 1) Clone
 git clone https://github.com/pykale/mmai-hackathon.git
 cd mmai-hackathon
 
-# 2) Create & activate a virtual env
-python3 -m venv .venv
-source .venv/bin/activate  # Windows: .venv\Scripts\activate
-
-# 3) Upgrade pip
-pip install --upgrade pip
-
-# 4) (Recommended) Install PyKale with all extras first
-pip install "git+https://github.com/pykale/pykale@main[full]"
-
-# 5) Install this project in editable mode
-pip install -e .
-```
-
-### Torch Geometric (optional)
-
-Follow the official PyG instructions for your **PyTorch/CUDA** version (URL will differ by version):
-
-```bash
-# Example (adjust the URL to match your torch / CUDA build)
-pip install torch-geometric torch-scatter torch-sparse torch-cluster torch-spline-conv \
-  -f https://data.pyg.org/whl/torch-2.6.0+cpu.html
-```
-
-### Conda or uv (alternatives)
-
-```bash
-# conda
-conda create -n mmai-hackathon python=3.10
+# 2) Create & activate env (conda)
+conda create -n mmai-hackathon python=3.11 -y
 conda activate mmai-hackathon
-pip install -e .
 
-# uv
-uv venv .venv
-source .venv/bin/activate
-uv pip install -e .
+# 3) Install dependencies (with tests/linters)
+pip install --upgrade pip
+pip install -e .[dev]
+
+# 4) (Optional) Install PyG wheels matching your Torch/CUDA
+PYG_INDEX=$(python - <<'PYG'
+import torch
+torch_ver = torch.__version__.split('+')[0]
+cuda = torch.version.cuda
+cu = f"cu{cuda.replace('.', '')}" if cuda else 'cpu'
+print(f"https://data.pyg.org/whl/torch-{torch_ver}+{cu}.html")
+PYG
+)
+echo "Using PyG index: $PYG_INDEX"
+pip install torch-geometric torch-scatter torch-sparse torch-cluster torch-spline-conv -f "$PYG_INDEX"
+
+# 5) (Optional) Pre-commit and tests
+pre-commit install
+pytest
 ```
 
-(Optional) Install pre-commit hooks and run tests:
+To inspect your Torch/CUDA build:
+
+```bash
+python - <<'PYINFO'
+import torch
+print('Torch:', torch.__version__)
+print('CUDA version:', torch.version.cuda)
+print('CUDA available:', torch.cuda.is_available())
+PYINFO
+```
 
 ```bash
 pre-commit install
@@ -141,4 +137,3 @@ pytest
 
 Please follow the event’s Code of Conduct and site guidelines linked from the workshop pages.  
 Questions? **ukomain-mmai25@googlegroups.com**
-

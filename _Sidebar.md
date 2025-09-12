@@ -14,7 +14,7 @@
 
 <!-- Hyperlink to wiki home and modality introduction -->
 [home]: https://github.com/pykale/mmai-hackathon/wiki/Home
-[io-modules]: https://github.com/pykale/mmai-hackathon/wiki/IO-Modules
+[data-loading-modules]: https://github.com/pykale/mmai-hackathon/wiki/Data-Loading-Modules
 
 <!-- Hyperlinks to modality examples -->
 [cxr]: https://github.com/pykale/mmai-hackathon/wiki/Chest-X%E2%80%90Ray

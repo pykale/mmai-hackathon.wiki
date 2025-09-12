@@ -1,98 +1,125 @@
-# Echo Data I/O Module (`echo.py`)
+# Echocardiogram Data I/O Module (`echo.py`)
 
-This module provides utilities to load echocardiograms (ECHO) from the **MIMIC-IV-ECHO** dataset. It supports resolving `.dcm` DICOM file paths using `echo-record-list.csv` and reading the DICOMs using `pydicom`. For this hackathon, we have used a subset of the dataset while preserving the original folder structure and file organisation.
+Module location: `mmai25_hackathon/load_data/echo.py`
 
+This module provides functions to load echocardiograms (ECHO) from the MIMIC‑IV‑ECHO dataset. It resolves DICOM paths
+from `echo-record-list.csv` and loads `.dcm` files with `pydicom`, returning frames and metadata.
 
+## Dataset Layout & Files
 
-## Data Description
-
-### Echocardiograms
-
-- 18 echocardiographic DICOM files from 18 distinct patients.
-- Linked to all the MIMIC Clinical Databases via `subject_id`.
-- Stored as `.dcm` DICOM files, each containing a cine sequence (multi-frame view).
-
-### Directory Structure
-
-Each study is stored in its own subdirectory and follows this pattern:
+Expected dataset root (must contain a `files/` subfolder), for example:
 
 ```
-files/
-├── p100/
-│   └── p101/
-│       ├── s133/
-│       │   └── 133.dcm
-│       └── s231/
-│           └── 231.dcm
-└── p200/
-    └── p201/
-        └── s247/
-            └── 247.dcm
+mimic-iv-echo-0.1.physionet.org/
+├── files/
+│   ├── p100/
+│   │   └── p101/
+│   │       ├── s133/
+│   │       │   └── 133.dcm
+│   │       └── s231/
+│   │           └── 231.dcm
+│   └── ...
+├── echo-record-list.csv
+└── echo-study-list.csv
 ```
 
+CSV files at the root (contents summarized):
+- `echo-record-list.csv`: Maps `dicom_filepath` to `.dcm`, includes `subject_id`, `study_id`, `acquisition_datetime`.
+- `echo-study-list.csv`: Links `study_id` to cardiologist reports (`note_id`, `note_seq`, `note_charttime`).
 
-## Supporting CSVs
-
-- `echo-record-list.csv`: maps `dicom_filepath` to the actual `.dcm` file, includes `subject_id`, `study_id`, and `acquisition_datetime`.
-- `echo-study-list.csv`: links `study_id` to corresponding cardiologist reports (`note_id`, `note_seq`, `note_charttime`).
-
+Each study (e.g., `s133`) contains a single `.dcm` cine or single‑frame file. Patients are organized under `files/` by nested `pXXX/pYYY/sZZZ` folders.
 
 ## Functional Overview
 
-This module supports:
-- Resolving DICOM paths from `echo-record-list.csv`.
-- Loading `.dcm` cine sequences using `pydicom`.
-- Extracting key metadata such as number of frames, resolution, frame time, etc.
+- Resolve absolute DICOM paths (`echo_path`) from `dicom_filepath` in `echo-record-list.csv`.
+- Load DICOM frames with `pydicom` and return a `(frames, metadata)` tuple.
 
+## Functions
 
+### `load_mimic_iv_echo_record_list(echo_path, filter_rows=None) -> pd.DataFrame`
+- Args:
+  - `echo_path` (str | Path): Dataset root that contains a `files/` subfolder and `echo-record-list.csv`.
+  - `filter_rows` (dict | None): Optional row filters, e.g., `{"subject_id": [101, 102]}`.
+- Behavior:
+  - Validates dataset root, ensures `files/` exists, and requires `echo-record-list.csv`.
+  - Loads CSV via `read_tabular`, optionally applying `filter_rows`.
+  - Normalizes `dicom_filepath` and constructs absolute `echo_path` for each row.
+  - Returns only rows where the DICOM exists on disk.
+- Returns: `pd.DataFrame` including an `echo_path` column with absolute `.dcm` paths.
+- Errors: Raises `FileNotFoundError` if dataset root, `files/`, or `echo-record-list.csv` is missing.
+
+### `load_echo_dicom(path) -> Tuple[np.ndarray, Dict[str, Any]]`
+- Args:
+  - `path` (str | Path): Absolute `.dcm` path to load.
+- Returns: A tuple `(frames, metadata)` where:
+  - `frames`: `np.ndarray` shaped `(T, H, W)` for cine or `(1, H, W)` for single‑frame, rescaled by `RescaleSlope`/`RescaleIntercept`.
+  - `metadata`: Dict of DICOM keywords to values (e.g., `Rows`, `Columns`, `NumberOfFrames`, `FrameTime`, `CineRate`).
+- Errors: Raises `FileNotFoundError` if the file does not exist.
 
 ## Quick Example
 
+Expected data root: the ECHO dataset directory containing `files/` and `echo-record-list.csv`, for example:
+`MMAI25Hackathon/mimic-iv/mimic-iv-echo-0.1.physionet.org`.
+
 ### Step 1: Set the data path
 
-Update this in `echo.py`:
+Point `DATA_PATH` to the dataset ROOT folder that directly contains the `files/` subfolder and CSVs.
+`DATA_PATH` can be any absolute or relative path to your local copy of the dataset. The path below is an example from
+this repo — replace it with your own. Do not point to `files/` itself or to a parent directory that does not contain `files/`.
+
+Note: In these examples, `MMAI25Hackathon` is the top‑level directory you downloaded from the hackathon Dropbox link
+(after unzipping). If your dataset lives elsewhere, adjust the path accordingly.
 
 ```python
-DATA_PATH = r"your_data_path_here"
+# Example only — replace with your path
+DATA_PATH = "MMAI25Hackathon/mimic-iv/mimic-iv-echo-0.1.physionet.org"
+
+# Or absolute path (example)
+# DATA_PATH = "/Users/you/Datasets/mimic-iv-echo-0.1.physionet.org"
 ```
 
-Example:
-
-```python
-DATA_PATH = r"D:\Datasets\MIMIC-IV-ECHO"
-```
-
-
+The loader performs its own validation and will raise helpful errors if the path, `files/`, or `echo-record-list.csv` are missing.
 
 ### Step 2: Load DICOM paths
 
 ```python
-from echo import get_echo_paths, load_echo_dicom, FILES_PATH
+from mmai25_hackathon.load_data.echo import (
+    load_mimic_iv_echo_record_list,
+    load_echo_dicom,
+)
 
-csv_file = os.path.join(FILES_PATH, "echo-record-list.csv")
-df = get_echo_paths(FILES_PATH, csv_file)
+df = load_mimic_iv_echo_record_list(DATA_PATH)
+print(df.head()[["subject_id", "study_id", "echo_path"]])
+
+# Optional: apply row filters (e.g., restrict to one or more subject IDs)
+df_filtered = load_mimic_iv_echo_record_list(
+    DATA_PATH,
+    filter_rows={"subject_id": [101, 102]},
+)
+print("Filtered rows:")
+print(df_filtered.head()[["subject_id", "study_id", "echo_path"]])
 ```
-
-
 
 ### Step 3: Load a DICOM and extract metadata
 
 ```python
 if not df.empty:
-    frames, meta = load_echo_dicom(df.iloc[0]["dcm_path"])
+    frames, meta = load_echo_dicom(df.iloc[0]["echo_path"])
     print("Frames shape:", frames.shape)
-    print("Number of Frames:", meta["NumberOfFrames"])
-    print("Resolution: {}x{}".format(meta["Rows"], meta["Columns"]))
+    meta_subset = {k: meta.get(k) for k in ("NumberOfFrames", "Rows", "Columns", "FrameTime", "CineRate")}
+    print("Metadata sample:", meta_subset)
 ```
 
+## CLI Usage
 
+You can run the module directly to preview the record list and inspect one DICOM:
 
-## Module Location
-
-This module is located at:
-
+```bash
+python -m mmai25_hackathon.load_data.echo --data-path \
+  MMAI25Hackathon/mimic-iv/mimic-iv-echo-0.1.physionet.org
 ```
-mmai25_hackathon/load_data/echo.py
-```
 
----
+## Notes
+- Always pass the dataset root (the folder that contains `files/`), not the `files/` directory itself.
+- Use `filter_rows` to restrict returned rows (e.g., by `subject_id`).
+- Frames are rescaled using DICOM `RescaleSlope` and `RescaleIntercept` when present.

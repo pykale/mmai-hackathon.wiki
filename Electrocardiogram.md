@@ -1,97 +1,126 @@
-# ECG Data I/O Module (`ecg.py`)
+# Electrocardiogram Data I/O Module (`ecg.py`)
 
-This module provides utilities to load diagnostic electrocardiograms (ECGs) from the **MIMIC-IV-ECG** dataset. It includes path resolution based on `record_list.csv` and loading support via the `wfdb` package. For this hackathon, we have used a subset of the dataset while preserving the original folder structure and file organisation.
+Module location: `mmai25_hackathon/load_data/ecg.py`
 
+This module provides functions to load diagnostic electrocardiograms (ECGs) from the MIMIC‑IV‑ECG dataset. It resolves
+WFDB record paths from `record_list.csv` and loads records via the `wfdb` package, returning signals and metadata.
 
-## Data Description
+## Dataset Layout & Files
 
-### Electrocardiogram Waveforms
-
-- 18 ten-second-long 12-lead ECGs across 18 unique subjects.
-- ECGs are sampled at **500 Hz**.
-- Linked to all the MIMIC Clinical Databases via `subject_id`.
-
-### Directory Structure
-
-The ECGs are grouped by `subject_id` and stored as WFDB records with `.hea` and `.dat` pairs. Folder structure:
+Expected dataset root (must contain a `files/` subfolder), for example:
 
 ```
-files/
-├── p100/
-│   └── p101/
-│       └── s133/
-│           ├── 133.dat
-│           └── 133.hea
-├── p200/
-│   └── p201/
-│       ├── s247/
-│       ├── s411/
-│       └── s413/
+mimic-iv-ecg-diagnostic-electrocardiogram-matched-subset-1.0/
+├── files/
+│   ├── p100/
+│   │   └── p101/
+│   │       └── s133/
+│   │           ├── 133.dat
+│   │           └── 133.hea
+│   └── ...
+├── record_list.csv
+├── machine_measurements.csv
+└── machine_measurements_data_dictionary.csv
 ```
 
-Each `study_id` has a `.dat` and `.hea` pair as a WFDB record.
+CSV files at the root (contents summarized):
+- `record_list.csv`: Relative WFDB record paths (`path`) with `subject_id`, `study_id`.
+- `machine_measurements.csv`: Machine‑generated measurements per ECG.
+- `machine_measurements_data_dictionary.csv`: Column descriptions for measurements.
 
-### Supporting CSVs
-
-- `record_list.csv`: contains relative paths, subject IDs, and study IDs for all WFDB records.
-- `machine_measurements.csv`: machine-generated measurements for each ECG.
-- `machine_measurements_data_dictionary.csv`: description for each measurement column.
-
-
+Each study (e.g., `s133`) has a WFDB pair: `.hea` header and `.dat` signal file.
 
 ## Functional Overview
 
-This module supports:
-- Resolving full `.hea` and `.dat` paths from `record_list.csv`.
-- Loading ECG signals and metadata using `wfdb.rdsamp`.
+- Resolve absolute WFDB paths: `hea_path` and `dat_path` from `record_list.csv`.
+- Load ECG signals and header metadata using `wfdb.rdsamp`.
 
+## Functions
 
+### `load_mimic_iv_ecg_record_list(ecg_path, filter_rows=None) -> pd.DataFrame`
+- Args:
+  - `ecg_path` (str | Path): Dataset root that contains a `files/` subfolder and `record_list.csv`.
+  - `filter_rows` (dict | None): Optional row filters, e.g., `{"subject_id": [101, 102]}`.
+- Behavior:
+  - Validates dataset root, ensures `files/` and `record_list.csv` exist.
+  - Loads CSV via `read_tabular`, optionally applying `filter_rows`.
+  - Constructs absolute `ecg_path` and derives `hea_path`/`dat_path` for each record.
+  - Returns only rows where both `.hea` and `.dat` exist.
+- Returns: `pd.DataFrame` with `ecg_path`, `hea_path`, and `dat_path` columns.
+- Errors: Raises `FileNotFoundError` if required directories/files are missing.
+
+### `load_ecg_record(hea_path) -> Tuple[np.ndarray, Dict[str, Any]]`
+- Args:
+  - `hea_path` (str | Path): Absolute `.hea` path to load (stem passed to WFDB).
+- Returns: A tuple `(signals, metadata)` where:
+  - `signals`: `np.ndarray` shaped `(T, L)` (time samples × leads).
+  - `metadata`: Dict of WFDB header fields (e.g., `fs`, `n_sig`, etc.).
+- Errors: Raises `FileNotFoundError` if the `.hea` file does not exist.
 
 ## Quick Example
 
+Expected data root: the ECG dataset directory containing `files/` and `record_list.csv`, for example:
+`MMAI25Hackathon/mimic-iv/mimic-iv-ecg-diagnostic-electrocardiogram-matched-subset-1.0`.
+
 ### Step 1: Set the data path
 
-Edit this in `ecg.py`:
+Point `DATA_PATH` to the dataset ROOT folder that directly contains the `files/` subfolder and `record_list.csv`.
+`DATA_PATH` can be any absolute or relative path to your local copy of the dataset. The path below is an example from
+this repo — replace it with your own. Do not point to `files/` itself or to a parent directory that does not contain `files/`.
+
+Note: In these examples, `MMAI25Hackathon` is the top‑level directory you downloaded from the hackathon Dropbox link
+(after unzipping). If your dataset lives elsewhere, adjust the path accordingly.
 
 ```python
-DATA_PATH = r"your_data_path_here"
+# Example only — replace with your path
+DATA_PATH = "MMAI25Hackathon/mimic-iv/mimic-iv-ecg-diagnostic-electrocardiogram-matched-subset-1.0"
+
+# Or absolute path (example)
+# DATA_PATH = "/Users/you/Datasets/mimic-iv-ecg-diagnostic-electrocardiogram-matched-subset-1.0"
+
+# The loader validates paths and will raise helpful errors if required files/folders are missing.
 ```
-
-Example:
-
-```python
-DATA_PATH = r"D:\Datasets\MIMIC-IV-ECG"
-```
-
-
 
 ### Step 2: Load ECG paths
 
 ```python
-from ecg import get_ecg_paths, load_ecg_record, FILES_PATH
+from mmai25_hackathon.load_data.ecg import (
+    load_mimic_iv_ecg_record_list,
+    load_ecg_record,
+)
 
-csv_file = os.path.join(FILES_PATH, "record_list.csv")
-df = get_ecg_paths(FILES_PATH, csv_file)
+df = load_mimic_iv_ecg_record_list(DATA_PATH)
+print(df.head()[["subject_id", "hea_path", "dat_path"]])
+
+# Optional: apply row filters (e.g., restrict to one or more subject IDs)
+df_filtered = load_mimic_iv_ecg_record_list(
+    DATA_PATH,
+    filter_rows={"subject_id": [101, 102]},
+)
+print("Filtered rows:")
+print(df_filtered.head()[["subject_id", "hea_path", "dat_path"]])
 ```
-
-
 
 ### Step 3: Load and view a single ECG
 
 ```python
 if not df.empty:
-    sig, meta = load_ecg_record(df.iloc[0]["hea_path"])
-    print("Signals shape:", sig.shape)
-    print("Sampling freq:", meta.get("fs"))
+    signals, meta = load_ecg_record(df.iloc[0]["hea_path"])
+    print("Signals shape:", signals.shape)  # (T, L)
+    print("Sampling frequency:", meta.get("fs"))
+    print("Number of leads:", meta.get("n_sig"))
 ```
 
+## CLI Usage
 
+You can run the module directly to preview the record list and load one example record:
 
-## Module Location
-
-This module is located at:
-
+```bash
+python -m mmai25_hackathon.load_data.ecg --data-path \
+  MMAI25Hackathon/mimic-iv/mimic-iv-ecg-diagnostic-electrocardiogram-matched-subset-1.0
 ```
-mmai25_hackathon/load_data/ecg.py
-```
----
+
+## Notes
+- Always pass the dataset root (the folder that contains `files/`), not the `files/` directory itself.
+- Use `filter_rows` to restrict returned rows (e.g., by `subject_id`).
+- Signals are returned as `(time, leads)`; MIMIC‑IV‑ECG diagnostic subset is typically sampled at 500 Hz.
