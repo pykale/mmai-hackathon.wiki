@@ -1,4 +1,4 @@
-# Data Loading Modules (Loading)
+# Data Loading Modules
 
 All dataset loaders live under `mmai25_hackathon/load_data`. Each module has a dedicated guide with dataset layout,
 function docs, quick examples, and CLI usage. This page indexes those modules at a glance.
