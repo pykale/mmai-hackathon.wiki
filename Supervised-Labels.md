@@ -36,7 +36,7 @@ Note: Protein sequences are truncated for display. In this dataset the label col
   - `df` (pd.DataFrame | str): DataFrame or CSV filepath.
   - `label_col` (str | Sequence[str]): Label column name or list of names.
   - `index_col` (str | None): Optional column to set as index.
-  - `filter_rows` (dict | None): A dictionary to filter rows in the DataFrame. Keys are column names and values are the values to filter by. Default: None.
+  - `filter_rows` (dict[str, Sequence | pandas.Index] | None): Row filters as `{column: allowed_values}`; applied where columns exist. Default: `None`.
 - Behavior:
   - If `df` is a path, loads the CSV via `read_tabular` selecting `label_col` and `index_col`, applying `filter_rows` when provided.
   - If `df` is a DataFrame and `filter_rows` is provided, applies row filters to matching columns.

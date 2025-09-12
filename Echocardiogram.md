@@ -39,7 +39,7 @@ Each study (e.g., `s133`) contains a single `.dcm` cine or single‑frame file. 
 ### `load_mimic_iv_echo_record_list(echo_path, filter_rows=None) -> pd.DataFrame`
 - Args:
   - `echo_path` (str | Path): Dataset root that contains a `files/` subfolder and `echo-record-list.csv`.
-  - `filter_rows` (dict | None): A dictionary to filter rows in the DataFrame. Keys are column names and values are the values to filter by. Default: None.
+  - `filter_rows` (dict[str, Sequence | pandas.Index] | None): Row filters as `{column: allowed_values}`; applied where columns exist. Default: `None`.
 - Behavior:
   - Validates dataset root, ensures `files/` exists, and requires `echo-record-list.csv`.
   - Loads CSV via `read_tabular`, optionally applying `filter_rows`.

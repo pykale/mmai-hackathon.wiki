@@ -35,7 +35,7 @@ Note: Protein sequences are truncated for display.
   - `df` (pd.DataFrame | str): DataFrame or CSV filepath.
   - `smiles_col` (str): Column name containing SMILES strings (e.g., `"SMILES"`).
   - `index_col` (str | None): Optional column to set as index.
-  - `filter_rows` (dict | None): A dictionary to filter rows in the DataFrame. Keys are column names and values are the values to filter by. Default: None.
+  - `filter_rows` (dict[str, Sequence | pandas.Index] | None): Row filters as `{column: allowed_values}`; applied where columns exist. Default: `None`.
 - Behavior:
   - If `df` is a path, loads the CSV via `read_tabular` selecting `smiles_col` and `index_col`, applying `filter_rows` when provided.
   - If `df` is a DataFrame and `filter_rows` is provided, applies row filters to matching columns.

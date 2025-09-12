@@ -17,7 +17,7 @@ DataFrames into connected components based on overlapping key columns.
   - `path` (str | Path): Path to a CSV file.
   - `subset_cols` (list[str] | str | None): Non-key columns to keep, in order if present.
   - `index_cols` (list[str] | str | None): Key columns to place first; used later for merging. Does not set DataFrame index.
-  - `filter_rows` (dict[str, Sequence] | None): Row filters as `{column: allowed_values}`; ignored for missing columns.
+  - `filter_rows` (dict[str, Sequence | pandas.Index] | None): Row filters as `{column: allowed_values}`; ignored for missing columns.
   - `sep` (str): CSV separator (default `","`).
   - `raise_errors` (bool): If True, raise when none of the requested `subset_cols` or `index_cols` exist.
 - Behavior:

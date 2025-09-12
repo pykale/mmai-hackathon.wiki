@@ -48,7 +48,7 @@ Each patient (e.g., `p101`) may have multiple study folders (e.g., `s133`, `s231
 - Args:
   - `cxr_path` (str | Path): Dataset root that contains a `files/` subfolder and at least one metadata CSV
     (e.g., `mimic-cxr-2.0.0-metadata.csv.gz`).
-  - `filter_rows` (dict | None): Optional row filters, e.g., `{"subject_id": [101, 102]}`.
+  - `filter_rows` (dict[str, Sequence | pandas.Index] | None): Optional row filters as `{column: allowed_values}`, e.g., `{"subject_id": [101, 102]}`.
 - Behavior:
   - Validates dataset root, ensures `files/` exists, and locates a metadata CSV by pattern.
   - Loads metadata, optionally applying `filter_rows`; normalizes columns to lower case.

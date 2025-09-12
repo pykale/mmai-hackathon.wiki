@@ -40,7 +40,7 @@ Each study (e.g., `s133`) has a WFDB pair: `.hea` header and `.dat` signal file.
 ### `load_mimic_iv_ecg_record_list(ecg_path, filter_rows=None) -> pd.DataFrame`
 - Args:
   - `ecg_path` (str | Path): Dataset root that contains a `files/` subfolder and `record_list.csv`.
-  - `filter_rows` (dict | None): Optional row filters, e.g., `{"subject_id": [101, 102]}`.
+  - `filter_rows` (dict[str, Sequence | pandas.Index] | None): Optional row filters as `{column: allowed_values}`, e.g., `{"subject_id": [101, 102]}`.
 - Behavior:
   - Validates dataset root, ensures `files/` and `record_list.csv` exist.
   - Loads CSV via `read_tabular`, optionally applying `filter_rows`.

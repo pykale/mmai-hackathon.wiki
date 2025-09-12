@@ -82,7 +82,7 @@ mimic-iv-note-deidentified-free-text-clinical-notes-2.2/note/
   - `subset` (`'radiology' | 'discharge'`): Which subset to load. Default: `'radiology'`.
   - `include_detail` (bool): If True, left-merge `<subset>_detail.csv` on `['note_id', 'subject_id']`. Default: False.
   - `subset_cols` (list[str] | None): Columns to keep from the main notes CSV in addition to required IDs. Default includes `'text'`.
-  - `filter_rows` (dict | None): A dictionary to filter rows in the DataFrame. Keys are column names and values are the values to filter by. Default: None. Applied to both main and detail tables when present.
+  - `filter_rows` (dict[str, Sequence | pandas.Index] | None): Row filters as `{column: allowed_values}`; applied to both main and detail tables when present. Default: `None`.
 - Returns: `pd.DataFrame` of notes (with trimmed `text` and empty texts removed when present).
 - Errors: Raises `FileNotFoundError` if paths/CSVs are missing; `KeyError` if required IDs are missing.
 
