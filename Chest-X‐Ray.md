@@ -1,4 +1,4 @@
-# CXR Data I/O Module (`cxr.py`)
+# CXR Data Loading Module (`cxr.py`)
 
 Module location: `mmai25_hackathon/load_data/cxr.py`
 

@@ -1,4 +1,4 @@
-# Tabular Data I/O Module (`tabular.py`)
+# Tabular Data Loading Module (`tabular.py`)
 
 Module location: `mmai25_hackathon/load_data/tabular.py`
 

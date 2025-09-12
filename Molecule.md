@@ -1,4 +1,4 @@
-# Molecule Data I/O Module (`molecule.py`)
+# Molecule Data Loading Module (`molecule.py`)
 
 Module location: `mmai25_hackathon/load_data/molecule.py`
 

@@ -1,4 +1,4 @@
-# Electronic Health Record Data I/O Module (`ehr.py`)
+# Electronic Health Record Data Loading Module (`ehr.py`)
 
 Module location: `mmai25_hackathon/load_data/ehr.py`
 

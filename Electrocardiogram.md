@@ -1,4 +1,4 @@
-# Electrocardiogram Data I/O Module (`ecg.py`)
+# Electrocardiogram Data Loading Module (`ecg.py`)
 
 Module location: `mmai25_hackathon/load_data/ecg.py`
 

@@ -1,4 +1,4 @@
-# Clinical Text Notes I/O Module (`text.py`)
+# Clinical Text Notes Loading Module (`text.py`)
 Module location: `mmai25_hackathon/load_data/text.py`
 
 This module provides functions to load free‑text clinical notes from the MIMIC‑IV Note v2.2 dataset. It supports

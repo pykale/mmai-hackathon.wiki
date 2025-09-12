@@ -1,4 +1,4 @@
-# Supervised Labels Data I/O Module (`supervised_labels.py`)
+# Supervised Labels Data Loading Module (`supervised_labels.py`)
 
 Module location: `mmai25_hackathon/load_data/supervised_labels.py`
 

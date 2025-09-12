@@ -1,4 +1,4 @@
-# Protein Sequence Data I/O Module (`protein.py`)
+# Protein Sequence Data Loading Module (`protein.py`)
 
 Module location: `mmai25_hackathon/load_data/protein.py`
 

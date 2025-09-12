@@ -1,4 +1,4 @@
-# Echocardiogram Data I/O Module (`echo.py`)
+# Echocardiogram Data Loading Module (`echo.py`)
 
 Module location: `mmai25_hackathon/load_data/echo.py`
 
