@@ -1,5 +1,7 @@
 # MultimodalAI’25 Mini-Hackathon — Wiki Home
 
+*Updated: 12 Sep 2025 (synced with the official hackathon page).*
+
 Welcome! This wiki is the central hub for the **Mini-Hackathon on Multimodal AI**, held with the **Third Workshop on Multimodal AI (MultimodalAI’25)**.
 
 ---
@@ -15,18 +17,26 @@ Welcome! This wiki is the central hub for the **Mini-Hackathon on Multimodal AI*
 
 ## Quick links
 
-- 🏠 **Hackathon page:** <https://multimodalai.github.io/multimodalai25/hackathon/>
-- 💻 **Base code repository:** <https://github.com/pykale/mmai-hackathon>
+- **Hackathon page:** <https://multimodalai.github.io/multimodalai25/hackathon/>
+- **Workshop home:** <https://multimodalai.github.io/multimodalai25/>
+- **Code of Conduct:** <https://multimodalai.github.io/code-of-conduct/>
+- **Base code repository:** <https://github.com/pykale/mmai-hackathon>
 
 ---
 
 ## Participation
 
+This mini-hackathon welcomes **researchers and practitioners with basic Python experience**.
+
 To participate fully:
 
 - Bring your own laptop (Wi-Fi capable).
 - Have a GitHub account ready: <https://github.com/signup>.
-- If you registered for the workshop, you should have received an email to sign up for the mini-hackathon.
+
+**Eligibility & signup**
+
+- Open to all **attendees of the Third Workshop on Multimodal AI**.
+- **Registration for the workshop is closed.** If you registered for the workshop, you should have received an email with a form to register for the mini-hackathon.
 
 Contact the organisers: **ukomain-mmai25@googlegroups.com**
 
@@ -34,7 +44,7 @@ Contact the organisers: **ukomain-mmai25@googlegroups.com**
 
 ## What you’ll build (theme)
 
-Create **modular Python components** that make multimodal data work smoother:
+Create **modular Python components** that make multimodal data workflows smoother:
 
 - Reusable **loaders** for different data types (imaging, text, signals, tabular, graphs)
 - **Preprocessing** blocks that handle missing/heterogeneous inputs
@@ -44,15 +54,14 @@ Aim for small, composable modules with clear interfaces and tests so teams can m
 
 ---
 
-## Schedule (4-hour block)
+## Tentative schedule (4-hour block)
 
-- **10 min** — Introduction  
-- **20 min** — Team formation & idea initialization  
-- **60 min** — Hack Session 1  
-- **20 min** — Feedback & break  
-- **60 min** — Hack Session 2  
-- **20 min** — Demo preparation  
-- **40 min** — Presentations & awards
+- **15 min** — Introduction & team formation  
+- **15 min** — Idea initialization  
+- **45 min** — Design, implementation, and first pull request  
+- **120 min** — Main development and final pull request  
+- **15 min** — Demo preparation  
+- **30 min** — Pitch & awards
 
 ---
 
@@ -108,11 +117,6 @@ print('CUDA available:', torch.cuda.is_available())
 PYINFO
 ```
 
-```bash
-pre-commit install
-pytest
-```
-
 ---
 
 ## Contributing during the hack
@@ -135,5 +139,5 @@ pytest
 
 ## Code of Conduct & Contact
 
-Please follow the event’s Code of Conduct and site guidelines linked from the workshop pages.  
+Please follow the event’s **Code of Conduct** linked above.  
 Questions? **ukomain-mmai25@googlegroups.com**
