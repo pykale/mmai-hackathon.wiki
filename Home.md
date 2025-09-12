@@ -1,7 +1,5 @@
 # MultimodalAI’25 Mini-Hackathon — Wiki Home
 
-*Updated: 12 Sep 2025 (synced with the official hackathon page).*
-
 Welcome! This wiki is the central hub for the **Mini-Hackathon on Multimodal AI**, held with the **Third Workshop on Multimodal AI (MultimodalAI’25)**.
 
 ---
