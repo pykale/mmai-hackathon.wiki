@@ -1,7 +1,7 @@
 # Table of Contents
 ## [Home][home]
 
-## [IO Modules][io-modules]
+## [Data Loading Modules][data-loading-modules]
 * [Chest X-Rays (CXR)][cxr]
 * [Echocardiogram (ECHO)][echo]
 * [Electrocardiogram (ECG)][ecg]
