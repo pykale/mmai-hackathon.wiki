@@ -1,5 +1,6 @@
 # Table of Contents
 ## [Home][home]
+## [Dataset Module][dataset-module]
 
 ## [Data Loading Modules][data-loading-modules]
 * [Chest X-Rays (CXR)][cxr]
@@ -14,6 +15,7 @@
 
 <!-- Hyperlink to wiki home and modality introduction -->
 [home]: https://github.com/pykale/mmai-hackathon/wiki/Home
+[dataset-module]: https://github.com/pykale/mmai-hackathon/wiki/Dataset-Module
 [data-loading-modules]: https://github.com/pykale/mmai-hackathon/wiki/Data-Loading-Modules
 
 <!-- Hyperlinks to modality examples -->
