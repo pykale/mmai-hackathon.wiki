@@ -31,13 +31,15 @@ Note: Protein sequences are truncated for display. In this dataset the label col
 
 ## Functions
 
-### `fetch_supervised_labels_from_dataframe(df, label_col, index_col=None) -> pd.DataFrame`
+### `fetch_supervised_labels_from_dataframe(df, label_col, index_col=None, filter_rows=None) -> pd.DataFrame`
 - Args:
   - `df` (pd.DataFrame | str): DataFrame or CSV filepath.
   - `label_col` (str | Sequence[str]): Label column name or list of names.
   - `index_col` (str | None): Optional column to set as index.
+  - `filter_rows` (dict | None): A dictionary to filter rows in the DataFrame. Keys are column names and values are the values to filter by. Default: None.
 - Behavior:
-  - If `df` is a path, loads the CSV via `read_tabular` selecting `label_col` and `index_col`.
+  - If `df` is a path, loads the CSV via `read_tabular` selecting `label_col` and `index_col`, applying `filter_rows` when provided.
+  - If `df` is a DataFrame and `filter_rows` is provided, applies row filters to matching columns.
   - Validates presence of `label_col`.
   - Returns a one‑column DataFrame named `label` for a single column; returns the DataFrame with original column names for multiple columns.
 - Returns: `pd.DataFrame` of labels (shape depends on single vs multiple columns).
@@ -102,4 +104,3 @@ python -m mmai25_hackathon.load_data.supervised_labels --data-path \
 ## Notes
 - For regression tasks, you likely do not want one‑hot encoding; use the numeric `label` column as is.
 - For multi‑label or multi‑target tasks, pass a list to `label_col` and one‑hot encode whichever subset is categorical.
-

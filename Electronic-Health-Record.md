@@ -41,7 +41,7 @@ modules using these keys.
   - `tables` (list[str] | None): Tables to load; `None` loads all available in selected modules.
   - `index_cols` (list[str] | None): Key columns for merging (e.g., `['subject_id', 'hadm_id']`).
   - `subset_cols` (dict[str, list[str]] | None): Columns to keep per table.
-  - `filter_rows` (dict | None): Row filters applied during loading.
+  - `filter_rows` (dict | None): A dictionary to filter rows in the DataFrame. Keys are column names and values are the values to filter by. Default: None.
   - `merge` (bool): If `True`, merge tables; otherwise return a dict of DataFrames.
   - `join` (str): Merge strategy (e.g., `'inner'`, `'outer'`).
   - `raise_errors` (bool): Whether to raise on missing modules/tables; if `False`, missing parts are skipped.
