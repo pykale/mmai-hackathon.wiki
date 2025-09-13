@@ -5,6 +5,8 @@ Module location: [`mmai25_hackathon/load_data/tabular.py`](https://github.com/py
 This module provides utilities to read CSV files with optional column selection and row filtering, and to merge multiple
 DataFrames into connected components based on overlapping key columns.
 
+Info: While not explicitly used in the hackathon, this module’s usage pattern is shared across all loaders in `mmai25_hackathon/load_data` (e.g., for reading CSVs, selecting columns, and filtering rows).
+
 ## Functional Overview
 
 - Read a CSV with optional `subset_cols`, `index_cols` (treated as key columns, not DataFrame index), and `filter_rows`.
