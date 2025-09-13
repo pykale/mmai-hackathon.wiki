@@ -19,6 +19,7 @@ Welcome! This wiki is the central hub for the **Mini-Hackathon on Multimodal AI*
 - **Workshop home:** <https://multimodalai.github.io/multimodalai25/>
 - **Code of Conduct:** <https://multimodalai.github.io/code-of-conduct/>
 - **Base code repository:** <https://github.com/pykale/mmai-hackathon>
+- **Data examples:** [shared via Dropbox folder](https://www.dropbox.com/scl/fo/8xjlsri0zcov20v8xsyxa/AOMpquFinnQnp287lT5hxJM?rlkey=1h1sm3wxd4s1oeygludri6hr6&st=cg0qdhic&dl=0)
 
 ---
 
@@ -30,11 +31,12 @@ To participate fully:
 
 - Bring your own laptop (Wi-Fi capable).
 - Have a GitHub account ready: <https://github.com/signup>.
+- Familiarise yourself with this starter codebase, especially the instructions in the Wiki pages see the table of contents on the right for more), and set up your development environment before the event.
 
 **Eligibility & signup**
 
 - Open to all **attendees of the Third Workshop on Multimodal AI**.
-- **Registration for the workshop is closed.** If you registered for the workshop, you should have received an email with a form to register for the mini-hackathon.
+- **Registration is now closed**.
 
 Contact the organisers: **ukomain-mmai25@googlegroups.com**
 
