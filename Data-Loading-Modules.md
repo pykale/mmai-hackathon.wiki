@@ -15,7 +15,7 @@ function docs, quick examples, and CLI usage. This page indexes those modules at
 | Molecule (SMILES) | [`load_data/molecule.py`](https://github.com/pykale/mmai-hackathon/blob/main/mmai25_hackathon/load_data/molecule.py) | [Molecule](Molecule) | CSV with `SMILES` | `pd.DataFrame`; PyG graphs |
 | Protein Sequence | [`load_data/protein.py`](https://github.com/pykale/mmai-hackathon/blob/main/mmai25_hackathon/load_data/protein.py) | [Protein‑Sequence](Protein-Sequence) | CSV with `Protein` | `pd.DataFrame`; integer encodings |
 | Labels | [`load_data/labels.py`](https://github.com/pykale/mmai-hackathon/blob/main/mmai25_hackathon/load_data/labels.py) | [Labels](Labels) | CSV with label column(s) | `pd.DataFrame`; one‑hot labels |
-| Tabular utils | [`load_data/tabular.py`](https://github.com/pykale/mmai-hackathon/blob/main/mmai25_hackathon/load_data/tabular.py) | [Tabular](Tabular) | Any CSVs | `pd.DataFrame`; merged components |
+| Tabular Utilities | [`load_data/tabular.py`](https://github.com/pykale/mmai-hackathon/blob/main/mmai25_hackathon/load_data/tabular.py) | [Tabular](Tabular) | Any CSVs | `pd.DataFrame`; merged components |
 
 ## Chest X‑Rays (CXR) — `cxr.py`
 Module: [`mmai25_hackathon/load_data/cxr.py`](https://github.com/pykale/mmai-hackathon/blob/main/mmai25_hackathon/load_data/cxr.py) · Doc: [Chest‑X‑Ray](Chest-X‐Ray)
