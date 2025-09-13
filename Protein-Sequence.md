@@ -1,6 +1,6 @@
 # Protein Sequence Data Loading Module (`protein.py`)
 
-Module location: `mmai25_hackathon/load_data/protein.py`
+Module location: [`mmai25_hackathon/load_data/protein.py`](https://github.com/pykale/mmai-hackathon/blob/main/mmai25_hackathon/load_data/protein.py)
 
 This module provides functions to read protein sequences from a CSV/DataFrame and convert each sequence into a fixed‑length
 integer encoding using an A–Z alphabet (excluding J). Padding and unknown characters map to 0.
@@ -30,7 +30,7 @@ Note: Protein sequences are truncated for display. In this dataset the protein s
 
 ## Functions
 
-### `fetch_protein_sequences_from_dataframe(df, prot_seq_col, index_col=None, filter_rows=None) -> pd.DataFrame`
+### `load_protein_sequences_from_dataframe(df, prot_seq_col, index_col=None, filter_rows=None) -> pd.DataFrame`
 - Args:
   - `df` (pd.DataFrame | str): DataFrame or CSV filepath.
   - `prot_seq_col` (str): Column name containing protein sequences (e.g., `"Protein"`).
@@ -77,11 +77,11 @@ CSV_PATH = "MMAI25Hackathon/molecule-protein-interaction/dataset.csv"
 
 ```python
 from mmai25_hackathon.load_data.protein import (
-    fetch_protein_sequences_from_dataframe,
+    load_protein_sequences_from_dataframe,
     protein_sequence_to_integer_encoding,
 )
 
-seq_df = fetch_protein_sequences_from_dataframe(CSV_PATH, prot_seq_col="Protein")
+seq_df = load_protein_sequences_from_dataframe(CSV_PATH, prot_seq_col="Protein")
 print(seq_df.head())
 ```
 
@@ -108,5 +108,5 @@ python -m mmai25_hackathon.load_data.protein --data-path \
 ```
 
 ## Notes
-- Use `index_col` in `fetch_protein_sequences_from_dataframe` to retain IDs when present.
+- Use `index_col` in `load_protein_sequences_from_dataframe` to retain IDs when present.
 - Increase `max_length` if your downstream model expects longer sequences; sequences longer than `max_length` are truncated.

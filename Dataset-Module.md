@@ -1,6 +1,6 @@
 # Core Dataset Module (`dataset.py`)
 
-Module location: `mmai25_hackathon/dataset.py`
+Module location: [`mmai25_hackathon/dataset.py`](https://github.com/pykale/mmai-hackathon/blob/main/mmai25_hackathon/dataset.py)
 
 This module is the crux of the hackathon: it defines simple, extensible base classes that make all your modality loaders play nicely together. Use these to build consistent, composable datasets, plug in flexible sampling, and batch graph and non‑graph data with a single DataLoader.
 

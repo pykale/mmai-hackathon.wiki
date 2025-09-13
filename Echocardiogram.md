@@ -1,6 +1,6 @@
 # Echocardiogram Data Loading Module (`echo.py`)
 
-Module location: `mmai25_hackathon/load_data/echo.py`
+Module location: [`mmai25_hackathon/load_data/echo.py`](https://github.com/pykale/mmai-hackathon/blob/main/mmai25_hackathon/load_data/echo.py)
 
 This module provides functions to load echocardiograms (ECHO) from the MIMIC‑IV‑ECHO dataset. It resolves DICOM paths
 from `echo-record-list.csv` and loads `.dcm` files with `pydicom`, returning frames and metadata.

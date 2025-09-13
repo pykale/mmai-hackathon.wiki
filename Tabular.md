@@ -1,6 +1,6 @@
 # Tabular Data Loading Module (`tabular.py`)
 
-Module location: `mmai25_hackathon/load_data/tabular.py`
+Module location: [`mmai25_hackathon/load_data/tabular.py`](https://github.com/pykale/mmai-hackathon/blob/main/mmai25_hackathon/load_data/tabular.py)
 
 This module provides utilities to read CSV files with optional column selection and row filtering, and to merge multiple
 DataFrames into connected components based on overlapping key columns.

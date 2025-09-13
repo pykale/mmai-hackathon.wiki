@@ -1,6 +1,6 @@
-# Supervised Labels Data Loading Module (`supervised_labels.py`)
+# Supervised Labels Data Loading Module (`labels.py`)
 
-Module location: `mmai25_hackathon/load_data/supervised_labels.py`
+Module location: [`mmai25_hackathon/load_data/labels.py`](https://github.com/pykale/mmai-hackathon/blob/main/mmai25_hackathon/load_data/labels.py)
 
 This module provides functions to fetch supervision labels from a CSV/DataFrame and to one‑hot encode categorical label
 columns for classification tasks. It supports single or multiple label columns.
@@ -31,7 +31,7 @@ Note: Protein sequences are truncated for display. In this dataset the label col
 
 ## Functions
 
-### `fetch_supervised_labels_from_dataframe(df, label_col, index_col=None, filter_rows=None) -> pd.DataFrame`
+### `load_labels_from_dataframe(df, label_col, index_col=None, filter_rows=None) -> pd.DataFrame`
 - Args:
   - `df` (pd.DataFrame | str): DataFrame or CSV filepath.
   - `label_col` (str | Sequence[str]): Label column name or list of names.
@@ -76,12 +76,12 @@ CSV_PATH = "MMAI25Hackathon/molecule-protein-interaction/dataset.csv"
 ### Step 2: Fetch labels
 
 ```python
-from mmai25_hackathon.load_data.supervised_labels import (
-    fetch_supervised_labels_from_dataframe,
+from mmai25_hackathon.load_data.labels import (
+    load_labels_from_dataframe,
     one_hot_encode_labels,
 )
 
-labels_df = fetch_supervised_labels_from_dataframe(CSV_PATH, label_col="Y")
+labels_df = load_labels_from_dataframe(CSV_PATH, label_col="Y")
 print(labels_df.head())  # single column named 'label'
 ```
 
@@ -97,7 +97,7 @@ print(one_hot_df.head())
 You can run the module directly to preview labels and (optionally) one‑hot encodings:
 
 ```bash
-python -m mmai25_hackathon.load_data.supervised_labels --data-path \
+python -m mmai25_hackathon.load_data.labels --data-path \
   MMAI25Hackathon/molecule-protein-interaction/dataset.csv
 ```
 

@@ -1,6 +1,6 @@
 # CXR Data Loading Module (`cxr.py`)
 
-Module location: `mmai25_hackathon/load_data/cxr.py`
+Module location: [`mmai25_hackathon/load_data/cxr.py`](https://github.com/pykale/mmai-hackathon/blob/main/mmai25_hackathon/load_data/cxr.py)
 
 This module provides functions to load chest X‑ray (CXR) data from the MIMIC‑CXR‑JPG v2.1.0 dataset. It resolves image
 paths from metadata and loads images as PIL images (grayscale or RGB).

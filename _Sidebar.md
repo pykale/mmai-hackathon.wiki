@@ -9,7 +9,7 @@
 * [Electronic Health Record (EHR)][ehr]
 * [Molecule][smiles]
 * [Protein Sequence][protein-seq]
-* [Supervised Labels][supervised-labels]
+* [Labels][labels]
 * [Tabular][tabular]
 * [Text][text]
 
@@ -25,6 +25,6 @@
 [ehr]: https://github.com/pykale/mmai-hackathon/wiki/Electronic-Health-Record
 [smiles]: https://github.com/pykale/mmai-hackathon/wiki/Molecule
 [protein-seq]: https://github.com/pykale/mmai-hackathon/wiki/Protein-Sequence
-[supervised-labels]: https://github.com/pykale/mmai-hackathon/wiki/Supervised-Labels
+[labels]: https://github.com/pykale/mmai-hackathon/wiki/Labels
 [tabular]: https://github.com/pykale/mmai-hackathon/wiki/Tabular
 [text]: https://github.com/pykale/mmai-hackathon/wiki/Text

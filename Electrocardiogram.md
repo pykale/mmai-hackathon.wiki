@@ -1,6 +1,6 @@
 # Electrocardiogram Data Loading Module (`ecg.py`)
 
-Module location: `mmai25_hackathon/load_data/ecg.py`
+Module location: [`mmai25_hackathon/load_data/ecg.py`](https://github.com/pykale/mmai-hackathon/blob/main/mmai25_hackathon/load_data/ecg.py)
 
 This module provides functions to load diagnostic electrocardiograms (ECGs) from the MIMIC‑IV‑ECG dataset. It resolves
 WFDB record paths from `record_list.csv` and loads records via the `wfdb` package, returning signals and metadata.

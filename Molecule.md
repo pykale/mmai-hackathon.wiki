@@ -1,8 +1,8 @@
 # Molecule Data Loading Module (`molecule.py`)
 
-Module location: `mmai25_hackathon/load_data/molecule.py`
+Module location: [`mmai25_hackathon/load_data/molecule.py`](https://github.com/pykale/mmai-hackathon/blob/main/mmai25_hackathon/load_data/molecule.py)
 
-This module provides functions to fetch SMILES strings from a CSV/DataFrame and convert them to molecular graphs using
+This module provides functions to load SMILES strings from a CSV/DataFrame and convert them to molecular graphs using
 PyTorch Geometric (PyG). Use it for molecule–protein interaction or other cheminformatics tasks.
 
 ## Dataset Layout & Files
@@ -30,7 +30,7 @@ Note: Protein sequences are truncated for display.
 
 ## Functions
 
-### `fetch_smiles_from_dataframe(df, smiles_col, index_col=None, filter_rows=None) -> pd.DataFrame`
+### `load_smiles_from_dataframe(df, smiles_col, index_col=None, filter_rows=None) -> pd.DataFrame`
 - Args:
   - `df` (pd.DataFrame | str): DataFrame or CSV filepath.
   - `smiles_col` (str): Column name containing SMILES strings (e.g., `"SMILES"`).
@@ -76,9 +76,9 @@ CSV_PATH = "MMAI25Hackathon/molecule-protein-interaction/dataset.csv"
 ### Step 2: Load SMILES
 
 ```python
-from mmai25_hackathon.load_data.molecule import fetch_smiles_from_dataframe, smiles_to_graph
+from mmai25_hackathon.load_data.molecule import load_smiles_from_dataframe, smiles_to_graph
 
-smiles_df = fetch_smiles_from_dataframe(CSV_PATH, smiles_col="SMILES")
+smiles_df = load_smiles_from_dataframe(CSV_PATH, smiles_col="SMILES")
 print(smiles_df.head())
 ```
 
@@ -108,4 +108,4 @@ python -m mmai25_hackathon.load_data.molecule --data-path \
 
 ## Notes
 - Ensure PyTorch Geometric is installed (`torch_geometric`).
-- Use `index_col` in `fetch_smiles_from_dataframe` to keep a stable ID alongside SMILES when needed.
+- Use `index_col` in `load_smiles_from_dataframe` to keep a stable ID alongside SMILES when needed.

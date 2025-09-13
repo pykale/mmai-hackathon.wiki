@@ -1,6 +1,6 @@
 # Electronic Health Record Data Loading Module (`ehr.py`)
 
-Module location: `mmai25_hackathon/load_data/ehr.py`
+Module location: [`mmai25_hackathon/load_data/ehr.py`](https://github.com/pykale/mmai-hackathon/blob/main/mmai25_hackathon/load_data/ehr.py)
 
 This module provides functions to load and merge tables from the MIMIC‑IV v3.1 EHR dataset, across the hospital‑wide
 (`hosp`) and ICU‑specific (`icu`) modules. It supports optional column selection, row filtering, and merging on shared keys.
