@@ -1,4 +1,4 @@
-# Supervised Labels Data Loading Module (`labels.py`)
+# Labels Data Loading Module (`labels.py`)
 
 Module location: [`mmai25_hackathon/load_data/labels.py`](https://github.com/pykale/mmai-hackathon/blob/main/mmai25_hackathon/load_data/labels.py)
 
