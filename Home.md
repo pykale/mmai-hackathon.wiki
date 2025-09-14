@@ -60,6 +60,8 @@ Optional tasks:
 - **Code Quality**: Clean, modular, well-documented, tested.  
 - **Presentation**: Clear explanation and demo.
 
+Consider the design of **[scikit-learn](https://github.com/scikit-learn/scikit-learn)** as a reference, where most models and transformers (such as [`LogisticRegression`](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html), [`SVC`](https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVC.html#sklearn.svm.SVC), [`PCA`](https://scikit-learn.org/stable/modules/generated/sklearn.decomposition.PCA.html), and [`StandardScaler`](https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.StandardScaler.html)) inherit from a common base class ([`BaseEstimator`](https://scikit-learn.org/stable/modules/generated/sklearn.base.BaseEstimator.html), [`TransformerMixin`](https://scikit-learn.org/stable/modules/generated/sklearn.base.TransformerMixin.html), etc.) and share a consistent API (`fit`, `transform`, `predict`).  
+
 ---
 
 ## Tentative schedule (4-hour block)
