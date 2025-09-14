@@ -1,6 +1,6 @@
 # Table of Contents
 ## [Home][home]
-## [Dataset Examples][data-examples]
+## [Data][data-examples]
 ## [Dataset Module][dataset-module]
 
 ## [Data Loading Modules][data-loading-modules]

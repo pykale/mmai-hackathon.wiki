@@ -8,8 +8,7 @@ Welcome! This wiki is the central hub for the **Mini-Hackathon on Multimodal AI*
 
 - **Theme:** *Building Modular Python Components for Multimodal Data Infrastructure*
 - **When & Where:** 13:00-17:00, **15 September 2025** · **Torrington Place (1–19), London, UK**
-- **Who can join:** Open to **MultimodalAI’25 workshop attendees** (workshop registration is closed)
-- **Bring:** A Wi-Fi-enabled laptop and a **GitHub** account
+- **Who can join:** Open to **MultimodalAI’25 workshop attendees** (registration is closed)
 
 ---
 
@@ -33,24 +32,33 @@ To participate fully:
 - Have a GitHub account ready: <https://github.com/signup>.
 - Familiarise yourself with this starter codebase, especially the instructions in the Wiki pages see the table of contents on the right for more), and set up your development environment before the event.
 
-**Eligibility & signup**
-
-- Open to all **attendees of the Third Workshop on Multimodal AI**.
-- **Registration is now closed**.
-
 Contact the organisers: **ukomain-mmai25@googlegroups.com**
 
 ---
 
-## What you’ll build (theme)
+## What you will build
 
-Create **modular Python components** that make multimodal data workflows smoother:
+Design and develop **modular PyTorch-based `Dataset` and `Dataloader` implementations** that make multimodal data workflows smoother:
 
-- Reusable **loaders** for different data types (imaging, text, signals, tabular, graphs)
-- **Preprocessing** blocks that handle missing/heterogeneous inputs
-- **Integration/fusion** utilities that are scalable, extensible, and generalisable
+- Reusable `loader` for different data types: work for one or multiple modalities (at least three modalities from image, text, signals, and tabular)
+- **Share common functions and attributes** across dataset classes (modalities) for consistency.
+- **Handle missing/heterogeneous inputs**.
+- **Support different sampling strategies** (e.g., balanced, stratified).
+- **Support relational data**.
+- **Be easily changed or extensible** to the provided other datasets.
 
 Aim for small, composable modules with clear interfaces and tests so teams can mix-and-match quickly.
+
+Optional tasks:
+- Includes **unit tests** to test your implementations.
+- Add **documentation** (docstrings, README updates) to improve quality and usability.
+
+## Evaluation criteria
+
+- **Functionality**: Meets requirements, works with provided data.  
+- **Innovation**: Creative design and extensions (easy to extend to other modalities and datasets)  
+- **Code Quality**: Clean, modular, well-documented, tested.  
+- **Presentation**: Clear explanation and demo.
 
 ---
 
