@@ -127,6 +127,30 @@ print('CUDA available:', torch.cuda.is_available())
 PYINFO
 ```
 
+**Pre‑commit hooks**
+
+This repository uses pre-commit hooks to ensure code quality and consistency. To set up pre-commit hooks locally, follow these steps:
+
+1. Install the `pre-commit` package if you haven't already:
+
+   ```bash
+   pip install pre-commit
+   ```
+
+2. Install the hooks defined in the `.pre-commit-config.yaml` file:
+
+   ```bash
+   pre-commit install
+   ```
+
+3. Run the hooks manually on all files (optional):
+
+   ```bash
+   pre-commit run --all-files
+   ```
+
+Pre-commit hooks will now run automatically on every commit to check and format your code.
+
 ---
 
 ## Contributing during the hack
